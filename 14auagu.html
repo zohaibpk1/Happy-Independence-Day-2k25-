@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Independence Day — 14 August</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="./14.css" rel="stylesheet">
+</head>
+<body>
+  <div class="card" role="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="badge" aria-hidden="true"><span class="dot"></span> Pakistan • 14 August</div>
+      <h1 id="title">Happy Independence Day</h1>
+      <div class="date">14 August — Celebrate freedom and unity</div>
+      <p class="lead">Wishing you a joyful Independence Day! Let's celebrate the courage of our ancestors and renew our commitment to progress, unity, and peace. Share the spirit and show your pride.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="shareBtn" aria-label="Share celebration">Share Wishes</button>
+        <button class="btn btn-ghost" id="downloadBtn" aria-label="Download poster">Download Poster</button>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="countdown" aria-live="polite" aria-atomic="true" id="countdown">
+          <div class="item"><div class="number" id="dd">--</div><div class="label">Days</div></div>
+          <div class="item"><div class="number" id="hh">--</div><div class="label">Hours</div></div>
+          <div class="item"><div class="number" id="mm">--</div><div class="label">Minutes</div></div>
+          <div class="item"><div class="number" id="ss">--</div><div class="label">Seconds</div></div>
+        </div>
+      </div>
+
+      <footer style="margin-top:18px">
+        <small>Designed with ❤️ for Pakistan</small>
+      </footer>
+    </section>
+
+    <aside class="panel" aria-hidden="false">
+      <div class="flag" role="img" aria-label="Pakistan flag and emblem">
+        <div style="display:flex;gap:8px;align-items:center">
+          <div class="crescent" aria-hidden="true"></div>
+          <div class="star" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <strong style="display:block;font-size:18px">14 August</strong>
+        <div style="opacity:0.9;margin-top:6px">Independence Day</div>
+      </div>
+
+      <div style="width:100%;display:flex;gap:8px;justify-content:center;margin-top:6px">
+        <button class="btn btn-primary" onclick="triggerConfetti()">Celebrate 🎉</button>
+        <button class="btn btn-ghost" onclick="toggleTheme()">Toggle Theme</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Countdown to next 14 August (local time)
+    function nextAug14(){
+      const now = new Date();
+      const year = now.getFullYear();
+      const targetThisYear = new Date(year,7,14,0,0,0); // months 0-indexed => 7 = Aug
+      if(now <= targetThisYear) return targetThisYear;
+      return new Date(year+1,7,14,0,0,0);
+    }
+    const target = nextAug14();
+
+    function pad(n){return String(n).padStart(2,'0')}
+    function updateCountdown(){
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const sec = Math.floor(diff/1000)%60;
+      const min = Math.floor(diff/60000)%60;
+      const hr = Math.floor(diff/3600000)%24;
+      const days = Math.floor(diff/86400000);
+      document.getElementById('dd').textContent = days;
+      document.getElementById('hh').textContent = pad(hr);
+      document.getElementById('mm').textContent = pad(min);
+      document.getElementById('ss').textContent = pad(sec);
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+
+    // Confetti generator (simple)
+    function triggerConfetti(){
+      const colors = ['#ffffff','#dff7e7','#b6f0c6','#9ae9b8'];
+      for(let i=0;i<30;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = Math.random()*12+6;
+        el.style.width = size+'px';
+        el.style.height = (size*1.6)+'px';
+        el.style.left = (20 + Math.random()*60)+'%';
+        el.style.top = (10 + Math.random()*30)+'%';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.transform = 'rotate('+ (Math.random()*360)+'deg)';
+        el.style.animationDelay = (Math.random()*0.6)+'s';
+        document.body.appendChild(el);
+        setTimeout(()=> el.remove(),4000);
+      }
+    }
+
+    // Share button (uses Web Share API if available)
+    document.getElementById('shareBtn').addEventListener('click', async ()=>{
+      const shareData = {title: 'Happy Independence Day — 14 August', text:'Happy Independence Day! Wishing you a joyful celebration.', url: location.href};
+      try{
+        if(navigator.share){
+          await navigator.share(shareData);
+        } else {
+          // fallback: copy to clipboard
+          await navigator.clipboard.writeText(`${shareData.title} — ${shareData.text} ${shareData.url}`);
+          alert('Share text copied to clipboard — paste it to share!');
+        }
+      }catch(e){console.warn(e)}
+    });
+
+    // Download poster (creates a simple image from the flag area)
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const svg = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'><rect fill='%23042f1a' width='100%' height='100%'/><g transform='translate(380,260)'><circle cx='0' cy='0' r='120' fill='%23ffffff'/><circle cx='28' cy='0' r='104' fill='%23042f1a'/><polygon fill='%23ffffff' points='90,-20 100,0 120,0 105,14 110,34 90,24 70,34 75,14 60,0 80,0'/></g><text x='50%' y='680' font-size='56' fill='%23ffffff' text-anchor='middle' font-family='Poppins, sans-serif'>Happy Independence Day — 14 August</text></svg>`)}.`;
+      const link = document.createElement('a');
+      link.href = svg;
+      link.download = '14-aug-independence-poster.png';
+      document.body.appendChild(link);link.click();link.remove();
+    });
+
+    // Toggle theme (for fun) — switches to white background & green text
+    let light=false;
+    function toggleTheme(){
+      light = !light;
+      if(light){
+        document.documentElement.style.setProperty('--green','#e9f7ee');
+        document.documentElement.style.setProperty('--light','#063c23');
+        document.body.style.background = 'linear-gradient(180deg,#f6fff6,#e6fbec)';
+      } else {
+        document.documentElement.style.setProperty('--green','#016937');
+        document.documentElement.style.setProperty('--light','#ffffff');
+        document.body.style.background = 'linear-gradient(180deg,var(--green) 0%, #0a6b3a 40%, #063c23 100%)';
+      }
+    }
+
+    // small celebratory auto-confetti the first time page loads
+    setTimeout(()=>{triggerConfetti();},400);
+  </script>
+</body>
+</html>
